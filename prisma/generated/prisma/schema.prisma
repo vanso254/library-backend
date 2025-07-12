@@ -1,0 +1,95 @@
+model Author {
+  id          Int       @id @default(autoincrement())
+  name        String
+  nationality String?
+  birthdate   DateTime?
+  biography   String?
+  books       Book[]    @relation("BookAuthors")
+}
+
+model Book {
+  id              Int          @id @default(autoincrement())
+  title           String
+  ISBN            String?      @db.VarChar(13)
+  publicationYear Int?
+  authors         Author[]     @relation("BookAuthors")
+  publisherId     Int
+  publisher       Publisher    @relation(fields: [publisherId], references: [id])
+  bookCopies      BookCopies[]
+}
+
+enum BookStatus {
+  AVAILABLE
+  CHECKED_OUT
+  RESERVED
+}
+
+model BookCopies {
+  id     String     @id @default(cuid())
+  bookId Int
+  book   Book       @relation(fields: [bookId], references: [id])
+  status BookStatus @default(AVAILABLE)
+  loans  Loans[] // One book copy can have multiple loans
+}
+
+model Loans {
+  id                 Int        @id @default(autoincrement())
+  loanDate           DateTime   @default(now())
+  returnDate         DateTime?
+  isExtended         Boolean    @default(false) //(BOOLEAN, DEFAULT FALSE): Indicates if the loan period has been extended.
+  extensionCount     Int        @default(0) //(INTEGER, DEFAULT 0): Counts the number of times the loan has been extended.
+  penaltyIncured     Boolean    @default(false) //(BOOLEAN, DEFAULT FALSE): Indicates if a penalty has been incurred for this loan.
+  penaltyAmount      Decimal    @db.Decimal(10, 2) //(FLOAT, DEFAULT 7.2): The amount of penalty incurred for the loan.
+  penaltypaid        Boolean    @default(false) //(BOOLEAN, DEFAULT FALSE): Indicates if the penalty has been paid.
+  penaltyReason      String? //(TEXT, NULLABLE): The reason for the penalty, if applicable.
+  penaltyPaymentDate DateTime? //(DATETIME, NULLABLE): The date when the penalty was paid, if applicable.
+  bookCopyId         String
+  bookCopy           BookCopies @relation(fields: [bookCopyId], references: [id])
+  memberId           Int
+  member             Member     @relation(fields: [memberId], references: [id])
+}
+
+model PaymentSetting {
+  id          Int     @id @default(autoincrement())
+  value       Decimal @db.Decimal(10, 2)
+  description String  @db.VarChar(255)
+  isActive    Boolean @default(true) //(BOOLEAN, DEFAULT TRUE): Indicates if the payment setting is currently active.
+}
+
+model Member {
+  id               Int      @id @default(autoincrement())
+  name             String
+  email            String?  @unique
+  phoneNumber      String?
+  address          String?
+  registrationDate DateTime @default(now())
+  loans            Loans[] // One member can have multiple loans
+}
+
+model Publisher {
+  id           Int     @id @default(autoincrement())
+  name         String
+  address      String?
+  phone_number String?
+  email        String?
+  books        Book[]
+}
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../generated/prisma"
+  previewFeatures = ["prismaSchemaFolder"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Merge all the  models from schema directory

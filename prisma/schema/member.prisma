@@ -1,0 +1,9 @@
+model Member {
+    id Int @id @default(autoincrement())
+    name String
+    email String? @unique
+    phoneNumber String?
+    address String?
+    registrationDate DateTime @default(now())
+    loans Loans[] // One member can have multiple loans
+}

@@ -1,0 +1,8 @@
+model Publisher{
+    id Int @id @default(autoincrement())
+    name String
+    address String?
+    phone_number String?
+    email String?
+    books Book[] 
+}
