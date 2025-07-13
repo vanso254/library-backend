@@ -43,10 +43,12 @@ export class SmartCachingService {
         saveFunction: (data: T) => Promise<T>,
         ttl: number = 60,
     ): Promise<T> {
-        await saveFunction(data);
-        await this.cacheManager.set(key, data, ttl);
-
-        return data;
+        // 1. Persist to DB and capture the saved entity
+        const saved = await saveFunction(data);
+        // 2. Cache that entity
+        await this.cacheManager.set(key, saved, ttl);
+        // 3. Return the real saved entity so the controller can see IDs, timestamps, etc.
+        return saved;
     }
 
     // Read through strategy: Fetch from cache, if not found, fetch from DB and cache it
