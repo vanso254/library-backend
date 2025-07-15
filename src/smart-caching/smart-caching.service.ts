@@ -37,12 +37,12 @@ export class SmartCachingService {
     }
 
     // Write through strategy: Write to cache and DB simultaneously
-    async writeThrough<T>(
+    async writeThrough<TInput, TOutput>(
         key: any,
-        data: T,
-        saveFunction: (data: T) => Promise<T>,
+        data: TInput,
+        saveFunction: (data: TInput) => Promise<TOutput>,
         ttl: number = 60,
-    ): Promise<T> {
+    ): Promise<TOutput> {
         // 1. Persist to DB and capture the saved entity
         const saved = await saveFunction(data);
         // 2. Cache that entity

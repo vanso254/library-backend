@@ -3,6 +3,7 @@ model Publisher{
     name String
     address String?
     phone_number String?
-    email String?
+    email String? @unique @db.VarChar(255)
+    website String? @unique @db.VarChar(255)
     books Book[] 
 }

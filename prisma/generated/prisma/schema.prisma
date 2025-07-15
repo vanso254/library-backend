@@ -10,7 +10,7 @@ model Author {
 model Book {
   id              Int          @id @default(autoincrement())
   title           String
-  ISBN            String?      @db.VarChar(13)
+  ISBN            String       @unique @db.VarChar(13)
   publicationYear Int?
   authors         Author[]     @relation("BookAuthors")
   publisherId     Int
@@ -71,7 +71,8 @@ model Publisher {
   name         String
   address      String?
   phone_number String?
-  email        String?
+  email        String? @unique @db.VarChar(255)
+  website      String? @unique @db.VarChar(255)
   books        Book[]
 }
 

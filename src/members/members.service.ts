@@ -13,24 +13,23 @@ export class MembersService {
     private readonly cache: SmartCachingService,
   ) {}
 
-  async create(createDto: Prisma.MemberCreateInput) {
-    const cacheKey = `member:create:${createDto.email}`;
+  async create(createDto: Prisma.PublisherCreateInput) {
+    const cacheKey = `publisher:create:${createDto.email}`;
     try {
-      const member = await this.cache.writeThrough(
+      const publisher = await this.cache.writeThrough(
         cacheKey,
         createDto,
-        (data) => this.databaseService.member.create({ data }),
-        300, // maybe a longer TTL for newly created members
+        (data) => this.databaseService.publisher.create({ data }),
+        300,
       );
-      return member;
-    } catch (e: any) {
-      if (e.code === "P2002") {
-        // Prisma’s unique‐constraint error
+      return publisher;
+    } catch (error: any) {
+      if (error.code === "P2002") {
         throw new ConflictException(
-          "A member with that email already exists.",
+          "A publisher with that email already exists.",
         );
       }
-      throw e;
+      throw error;
     }
   }
 
@@ -79,7 +78,8 @@ export class MembersService {
     }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} member`;
+  async remove(id: number) {
+    await this.databaseService.member.delete({ where: { id } });
+    await this.cache.invalidate(`member:create:${id}`);
   }
 }

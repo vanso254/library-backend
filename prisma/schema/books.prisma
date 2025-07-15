@@ -1,7 +1,7 @@
 model Book {
     id Int @id @default(autoincrement())
     title String
-    ISBN String? @db.VarChar(13)
+    ISBN String @unique @db.VarChar(13)
     publicationYear Int?
     authors Author[] @relation("BookAuthors")
     publisherId Int

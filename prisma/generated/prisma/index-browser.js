@@ -20,12 +20,12 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 6.11.1
- * Query Engine version: f40f79ec31188888a2e33acda0ecc8fd10a853a9
+ * Prisma Client JS version: 6.12.0
+ * Query Engine version: 8047c96bbd92db98a2abc7c9323ce77c02c89dbc
  */
 Prisma.prismaVersion = {
-  client: "6.11.1",
-  engine: "f40f79ec31188888a2e33acda0ecc8fd10a853a9"
+  client: "6.12.0",
+  engine: "8047c96bbd92db98a2abc7c9323ce77c02c89dbc"
 }
 
 Prisma.PrismaClientKnownRequestError = () => {
@@ -178,7 +178,8 @@ exports.Prisma.PublisherScalarFieldEnum = {
   name: 'name',
   address: 'address',
   phone_number: 'phone_number',
-  email: 'email'
+  email: 'email',
+  website: 'website'
 };
 
 exports.Prisma.SortOrder = {
@@ -226,7 +227,8 @@ exports.Prisma.PublisherOrderByRelevanceFieldEnum = {
   name: 'name',
   address: 'address',
   phone_number: 'phone_number',
-  email: 'email'
+  email: 'email',
+  website: 'website'
 };
 exports.BookStatus = exports.$Enums.BookStatus = {
   AVAILABLE: 'AVAILABLE',

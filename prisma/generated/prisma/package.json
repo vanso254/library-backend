@@ -1,5 +1,5 @@
 {
-  "name": "prisma-client-6ba4278257f3f52f383d6335e9f13a3db5d1b56ded977be316c52fa3c5536a39",
+  "name": "prisma-client-79e97296cf6ad1ef9a13bf9b3778eeef3ec1b02083a1e0dca151bc5f787b628b",
   "main": "index.js",
   "types": "index.d.ts",
   "browser": "index-browser.js",
@@ -81,6 +81,10 @@
     },
     "./runtime/client": {
       "types": "./runtime/client.d.ts",
+      "node": {
+        "require": "./runtime/client.js",
+        "default": "./runtime/client.js"
+      },
       "require": "./runtime/client.js",
       "import": "./runtime/client.mjs",
       "default": "./runtime/client.mjs"
@@ -141,6 +145,6 @@
     },
     "./*": "./*"
   },
-  "version": "6.11.1",
+  "version": "6.12.0",
   "sideEffects": false
 }

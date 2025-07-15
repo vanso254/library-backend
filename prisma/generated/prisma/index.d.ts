@@ -319,8 +319,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 6.11.1
-   * Query Engine version: f40f79ec31188888a2e33acda0ecc8fd10a853a9
+   * Prisma Client JS version: 6.12.0
+   * Query Engine version: 8047c96bbd92db98a2abc7c9323ce77c02c89dbc
    */
   export type PrismaVersion = {
     client: string
@@ -2705,7 +2705,7 @@ export namespace Prisma {
   export type BookGroupByOutputType = {
     id: number
     title: string
-    ISBN: string | null
+    ISBN: string
     publicationYear: number | null
     publisherId: number
     _count: BookCountAggregateOutputType | null
@@ -2769,7 +2769,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       title: string
-      ISBN: string | null
+      ISBN: string
       publicationYear: number | null
       publisherId: number
     }, ExtArgs["result"]["book"]>
@@ -7520,6 +7520,7 @@ export namespace Prisma {
     address: string | null
     phone_number: string | null
     email: string | null
+    website: string | null
   }
 
   export type PublisherMaxAggregateOutputType = {
@@ -7528,6 +7529,7 @@ export namespace Prisma {
     address: string | null
     phone_number: string | null
     email: string | null
+    website: string | null
   }
 
   export type PublisherCountAggregateOutputType = {
@@ -7536,6 +7538,7 @@ export namespace Prisma {
     address: number
     phone_number: number
     email: number
+    website: number
     _all: number
   }
 
@@ -7554,6 +7557,7 @@ export namespace Prisma {
     address?: true
     phone_number?: true
     email?: true
+    website?: true
   }
 
   export type PublisherMaxAggregateInputType = {
@@ -7562,6 +7566,7 @@ export namespace Prisma {
     address?: true
     phone_number?: true
     email?: true
+    website?: true
   }
 
   export type PublisherCountAggregateInputType = {
@@ -7570,6 +7575,7 @@ export namespace Prisma {
     address?: true
     phone_number?: true
     email?: true
+    website?: true
     _all?: true
   }
 
@@ -7665,6 +7671,7 @@ export namespace Prisma {
     address: string | null
     phone_number: string | null
     email: string | null
+    website: string | null
     _count: PublisherCountAggregateOutputType | null
     _avg: PublisherAvgAggregateOutputType | null
     _sum: PublisherSumAggregateOutputType | null
@@ -7692,6 +7699,7 @@ export namespace Prisma {
     address?: boolean
     phone_number?: boolean
     email?: boolean
+    website?: boolean
     books?: boolean | Publisher$booksArgs<ExtArgs>
     _count?: boolean | PublisherCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["publisher"]>
@@ -7704,9 +7712,10 @@ export namespace Prisma {
     address?: boolean
     phone_number?: boolean
     email?: boolean
+    website?: boolean
   }
 
-  export type PublisherOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address" | "phone_number" | "email", ExtArgs["result"]["publisher"]>
+  export type PublisherOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "address" | "phone_number" | "email" | "website", ExtArgs["result"]["publisher"]>
   export type PublisherInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     books?: boolean | Publisher$booksArgs<ExtArgs>
     _count?: boolean | PublisherCountOutputTypeDefaultArgs<ExtArgs>
@@ -7723,6 +7732,7 @@ export namespace Prisma {
       address: string | null
       phone_number: string | null
       email: string | null
+      website: string | null
     }, ExtArgs["result"]["publisher"]>
     composites: {}
   }
@@ -8098,6 +8108,7 @@ export namespace Prisma {
     readonly address: FieldRef<"Publisher", 'String'>
     readonly phone_number: FieldRef<"Publisher", 'String'>
     readonly email: FieldRef<"Publisher", 'String'>
+    readonly website: FieldRef<"Publisher", 'String'>
   }
     
 
@@ -8573,7 +8584,8 @@ export namespace Prisma {
     name: 'name',
     address: 'address',
     phone_number: 'phone_number',
-    email: 'email'
+    email: 'email',
+    website: 'website'
   };
 
   export type PublisherScalarFieldEnum = (typeof PublisherScalarFieldEnum)[keyof typeof PublisherScalarFieldEnum]
@@ -8648,7 +8660,8 @@ export namespace Prisma {
     name: 'name',
     address: 'address',
     phone_number: 'phone_number',
-    email: 'email'
+    email: 'email',
+    website: 'website'
   };
 
   export type PublisherOrderByRelevanceFieldEnum = (typeof PublisherOrderByRelevanceFieldEnum)[keyof typeof PublisherOrderByRelevanceFieldEnum]
@@ -8775,7 +8788,7 @@ export namespace Prisma {
     NOT?: BookWhereInput | BookWhereInput[]
     id?: IntFilter<"Book"> | number
     title?: StringFilter<"Book"> | string
-    ISBN?: StringNullableFilter<"Book"> | string | null
+    ISBN?: StringFilter<"Book"> | string
     publicationYear?: IntNullableFilter<"Book"> | number | null
     publisherId?: IntFilter<"Book"> | number
     authors?: AuthorListRelationFilter
@@ -8786,7 +8799,7 @@ export namespace Prisma {
   export type BookOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
-    ISBN?: SortOrderInput | SortOrder
+    ISBN?: SortOrder
     publicationYear?: SortOrderInput | SortOrder
     publisherId?: SortOrder
     authors?: AuthorOrderByRelationAggregateInput
@@ -8797,22 +8810,22 @@ export namespace Prisma {
 
   export type BookWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    ISBN?: string
     AND?: BookWhereInput | BookWhereInput[]
     OR?: BookWhereInput[]
     NOT?: BookWhereInput | BookWhereInput[]
     title?: StringFilter<"Book"> | string
-    ISBN?: StringNullableFilter<"Book"> | string | null
     publicationYear?: IntNullableFilter<"Book"> | number | null
     publisherId?: IntFilter<"Book"> | number
     authors?: AuthorListRelationFilter
     publisher?: XOR<PublisherScalarRelationFilter, PublisherWhereInput>
     bookCopies?: BookCopiesListRelationFilter
-  }, "id">
+  }, "id" | "ISBN">
 
   export type BookOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
-    ISBN?: SortOrderInput | SortOrder
+    ISBN?: SortOrder
     publicationYear?: SortOrderInput | SortOrder
     publisherId?: SortOrder
     _count?: BookCountOrderByAggregateInput
@@ -8828,7 +8841,7 @@ export namespace Prisma {
     NOT?: BookScalarWhereWithAggregatesInput | BookScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Book"> | number
     title?: StringWithAggregatesFilter<"Book"> | string
-    ISBN?: StringNullableWithAggregatesFilter<"Book"> | string | null
+    ISBN?: StringWithAggregatesFilter<"Book"> | string
     publicationYear?: IntNullableWithAggregatesFilter<"Book"> | number | null
     publisherId?: IntWithAggregatesFilter<"Book"> | number
   }
@@ -9102,6 +9115,7 @@ export namespace Prisma {
     address?: StringNullableFilter<"Publisher"> | string | null
     phone_number?: StringNullableFilter<"Publisher"> | string | null
     email?: StringNullableFilter<"Publisher"> | string | null
+    website?: StringNullableFilter<"Publisher"> | string | null
     books?: BookListRelationFilter
   }
 
@@ -9111,21 +9125,23 @@ export namespace Prisma {
     address?: SortOrderInput | SortOrder
     phone_number?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
+    website?: SortOrderInput | SortOrder
     books?: BookOrderByRelationAggregateInput
     _relevance?: PublisherOrderByRelevanceInput
   }
 
   export type PublisherWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    email?: string
+    website?: string
     AND?: PublisherWhereInput | PublisherWhereInput[]
     OR?: PublisherWhereInput[]
     NOT?: PublisherWhereInput | PublisherWhereInput[]
     name?: StringFilter<"Publisher"> | string
     address?: StringNullableFilter<"Publisher"> | string | null
     phone_number?: StringNullableFilter<"Publisher"> | string | null
-    email?: StringNullableFilter<"Publisher"> | string | null
     books?: BookListRelationFilter
-  }, "id">
+  }, "id" | "email" | "website">
 
   export type PublisherOrderByWithAggregationInput = {
     id?: SortOrder
@@ -9133,6 +9149,7 @@ export namespace Prisma {
     address?: SortOrderInput | SortOrder
     phone_number?: SortOrderInput | SortOrder
     email?: SortOrderInput | SortOrder
+    website?: SortOrderInput | SortOrder
     _count?: PublisherCountOrderByAggregateInput
     _avg?: PublisherAvgOrderByAggregateInput
     _max?: PublisherMaxOrderByAggregateInput
@@ -9149,6 +9166,7 @@ export namespace Prisma {
     address?: StringNullableWithAggregatesFilter<"Publisher"> | string | null
     phone_number?: StringNullableWithAggregatesFilter<"Publisher"> | string | null
     email?: StringNullableWithAggregatesFilter<"Publisher"> | string | null
+    website?: StringNullableWithAggregatesFilter<"Publisher"> | string | null
   }
 
   export type AuthorCreateInput = {
@@ -9210,7 +9228,7 @@ export namespace Prisma {
 
   export type BookCreateInput = {
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     authors?: AuthorCreateNestedManyWithoutBooksInput
     publisher: PublisherCreateNestedOneWithoutBooksInput
@@ -9220,7 +9238,7 @@ export namespace Prisma {
   export type BookUncheckedCreateInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     publisherId: number
     authors?: AuthorUncheckedCreateNestedManyWithoutBooksInput
@@ -9229,7 +9247,7 @@ export namespace Prisma {
 
   export type BookUpdateInput = {
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     authors?: AuthorUpdateManyWithoutBooksNestedInput
     publisher?: PublisherUpdateOneRequiredWithoutBooksNestedInput
@@ -9239,7 +9257,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisherId?: IntFieldUpdateOperationsInput | number
     authors?: AuthorUncheckedUpdateManyWithoutBooksNestedInput
@@ -9249,21 +9267,21 @@ export namespace Prisma {
   export type BookCreateManyInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     publisherId: number
   }
 
   export type BookUpdateManyMutationInput = {
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BookUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisherId?: IntFieldUpdateOperationsInput | number
   }
@@ -9528,6 +9546,7 @@ export namespace Prisma {
     address?: string | null
     phone_number?: string | null
     email?: string | null
+    website?: string | null
     books?: BookCreateNestedManyWithoutPublisherInput
   }
 
@@ -9537,6 +9556,7 @@ export namespace Prisma {
     address?: string | null
     phone_number?: string | null
     email?: string | null
+    website?: string | null
     books?: BookUncheckedCreateNestedManyWithoutPublisherInput
   }
 
@@ -9545,6 +9565,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
     books?: BookUpdateManyWithoutPublisherNestedInput
   }
 
@@ -9554,6 +9575,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
     books?: BookUncheckedUpdateManyWithoutPublisherNestedInput
   }
 
@@ -9563,6 +9585,7 @@ export namespace Prisma {
     address?: string | null
     phone_number?: string | null
     email?: string | null
+    website?: string | null
   }
 
   export type PublisherUpdateManyMutationInput = {
@@ -9570,6 +9593,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PublisherUncheckedUpdateManyInput = {
@@ -9578,6 +9602,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -10139,6 +10164,7 @@ export namespace Prisma {
     address?: SortOrder
     phone_number?: SortOrder
     email?: SortOrder
+    website?: SortOrder
   }
 
   export type PublisherAvgOrderByAggregateInput = {
@@ -10151,6 +10177,7 @@ export namespace Prisma {
     address?: SortOrder
     phone_number?: SortOrder
     email?: SortOrder
+    website?: SortOrder
   }
 
   export type PublisherMinOrderByAggregateInput = {
@@ -10159,6 +10186,7 @@ export namespace Prisma {
     address?: SortOrder
     phone_number?: SortOrder
     email?: SortOrder
+    website?: SortOrder
   }
 
   export type PublisherSumOrderByAggregateInput = {
@@ -10764,7 +10792,7 @@ export namespace Prisma {
 
   export type BookCreateWithoutAuthorsInput = {
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     publisher: PublisherCreateNestedOneWithoutBooksInput
     bookCopies?: BookCopiesCreateNestedManyWithoutBookInput
@@ -10773,7 +10801,7 @@ export namespace Prisma {
   export type BookUncheckedCreateWithoutAuthorsInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     publisherId: number
     bookCopies?: BookCopiesUncheckedCreateNestedManyWithoutBookInput
@@ -10806,7 +10834,7 @@ export namespace Prisma {
     NOT?: BookScalarWhereInput | BookScalarWhereInput[]
     id?: IntFilter<"Book"> | number
     title?: StringFilter<"Book"> | string
-    ISBN?: StringNullableFilter<"Book"> | string | null
+    ISBN?: StringFilter<"Book"> | string
     publicationYear?: IntNullableFilter<"Book"> | number | null
     publisherId?: IntFilter<"Book"> | number
   }
@@ -10836,6 +10864,7 @@ export namespace Prisma {
     address?: string | null
     phone_number?: string | null
     email?: string | null
+    website?: string | null
   }
 
   export type PublisherUncheckedCreateWithoutBooksInput = {
@@ -10844,6 +10873,7 @@ export namespace Prisma {
     address?: string | null
     phone_number?: string | null
     email?: string | null
+    website?: string | null
   }
 
   export type PublisherCreateOrConnectWithoutBooksInput = {
@@ -10916,6 +10946,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PublisherUncheckedUpdateWithoutBooksInput = {
@@ -10924,6 +10955,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     phone_number?: NullableStringFieldUpdateOperationsInput | string | null
     email?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BookCopiesUpsertWithWhereUniqueWithoutBookInput = {
@@ -10953,7 +10985,7 @@ export namespace Prisma {
 
   export type BookCreateWithoutBookCopiesInput = {
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     authors?: AuthorCreateNestedManyWithoutBooksInput
     publisher: PublisherCreateNestedOneWithoutBooksInput
@@ -10962,7 +10994,7 @@ export namespace Prisma {
   export type BookUncheckedCreateWithoutBookCopiesInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     publisherId: number
     authors?: AuthorUncheckedCreateNestedManyWithoutBooksInput
@@ -11023,7 +11055,7 @@ export namespace Prisma {
 
   export type BookUpdateWithoutBookCopiesInput = {
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     authors?: AuthorUpdateManyWithoutBooksNestedInput
     publisher?: PublisherUpdateOneRequiredWithoutBooksNestedInput
@@ -11032,7 +11064,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateWithoutBookCopiesInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisherId?: IntFieldUpdateOperationsInput | number
     authors?: AuthorUncheckedUpdateManyWithoutBooksNestedInput
@@ -11217,7 +11249,7 @@ export namespace Prisma {
 
   export type BookCreateWithoutPublisherInput = {
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     authors?: AuthorCreateNestedManyWithoutBooksInput
     bookCopies?: BookCopiesCreateNestedManyWithoutBookInput
@@ -11226,7 +11258,7 @@ export namespace Prisma {
   export type BookUncheckedCreateWithoutPublisherInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
     authors?: AuthorUncheckedCreateNestedManyWithoutBooksInput
     bookCopies?: BookCopiesUncheckedCreateNestedManyWithoutBookInput
@@ -11260,7 +11292,7 @@ export namespace Prisma {
 
   export type BookUpdateWithoutAuthorsInput = {
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisher?: PublisherUpdateOneRequiredWithoutBooksNestedInput
     bookCopies?: BookCopiesUpdateManyWithoutBookNestedInput
@@ -11269,7 +11301,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateWithoutAuthorsInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisherId?: IntFieldUpdateOperationsInput | number
     bookCopies?: BookCopiesUncheckedUpdateManyWithoutBookNestedInput
@@ -11278,7 +11310,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateManyWithoutAuthorsInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     publisherId?: IntFieldUpdateOperationsInput | number
   }
@@ -11441,13 +11473,13 @@ export namespace Prisma {
   export type BookCreateManyPublisherInput = {
     id?: number
     title: string
-    ISBN?: string | null
+    ISBN: string
     publicationYear?: number | null
   }
 
   export type BookUpdateWithoutPublisherInput = {
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     authors?: AuthorUpdateManyWithoutBooksNestedInput
     bookCopies?: BookCopiesUpdateManyWithoutBookNestedInput
@@ -11456,7 +11488,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateWithoutPublisherInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
     authors?: AuthorUncheckedUpdateManyWithoutBooksNestedInput
     bookCopies?: BookCopiesUncheckedUpdateManyWithoutBookNestedInput
@@ -11465,7 +11497,7 @@ export namespace Prisma {
   export type BookUncheckedUpdateManyWithoutPublisherInput = {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
-    ISBN?: NullableStringFieldUpdateOperationsInput | string | null
+    ISBN?: StringFieldUpdateOperationsInput | string
     publicationYear?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
