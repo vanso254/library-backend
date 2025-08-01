@@ -87,16 +87,25 @@ export class SmartCachingService {
     async writeBehind<T>(
         key: any,
         data: T,
-        saveFunction: (data: T) => Promise<any>, // DB save
+        saveFunction: (data: T) => Promise<any>,
         ttl: number = 60,
     ): Promise<T> {
-        // 1. Store in cache first (fast)
         await this.cacheManager.set(key, data, ttl);
 
-        // 2. Save to DB later (non-blocking)
-        saveFunction(data).catch((err) => {
-            console.error("Write-Behind DB save failed:", err);
-        });
+        try {
+            const result = saveFunction(data);
+
+            if (
+                result && typeof result.then === "function" &&
+                typeof result.catch === "function"
+            ) {
+                result.catch((err: any) => {
+                    console.error("Write-Behind DB save failed:", err);
+                });
+            }
+        } catch (err) {
+            console.error("Write-Behind DB save threw synchronously:", err);
+        }
 
         return data;
     }
@@ -108,13 +117,15 @@ export class SmartCachingService {
         saveFn: (data: T) => Promise<any>,
     ): Promise<T> {
         // 1. Write to DB directly
-        await saveFn(data);
+        const saved = await saveFn(data);
 
-        // 2. Do NOT touch cache here (it may be stale)
-        // Optionally: invalidate it
-        await this.cacheManager.del(key).catch(() => null);
-
-        return data;
+        // 2. Invalidate cache (optional)
+        try {
+            await this.cacheManager.del(key);
+        } catch (error) {
+            console.error("Cache invalidation failed:", error);
+        }
+        return saved;
     }
 
     // Cache invalidation: Remove from cache

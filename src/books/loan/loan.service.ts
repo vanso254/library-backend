@@ -1,26 +1,83 @@
-import { Injectable } from '@nestjs/common';
-import { CreateLoanDto } from './dto/create-loan.dto';
-import { UpdateLoanDto } from './dto/update-loan.dto';
+import { Injectable } from "@nestjs/common";
+// import { CreateLoanDto } from './dto/create-loan.dto';
+// import { UpdateLoanDto } from './dto/update-loan.dto';
+import { Prisma } from "prisma/generated/prisma";
+import { DatabaseService } from "src/database/database.service";
+import { SmartCachingService } from "src/smart-caching/smart-caching.service";
 
 @Injectable()
 export class LoanService {
-  create(createLoanDto: CreateLoanDto) {
-    return 'This action adds a new loan';
+  constructor(
+    private databaseService: DatabaseService,
+    private cache: SmartCachingService,
+  ) {}
+
+  create(createLoanDto: Prisma.LoansCreateInput) {
+    try {
+      this.databaseService.loans.create({
+        data: createLoanDto,
+      });
+    } catch (error) {
+    }
   }
 
-  findAll() {
-    return `This action returns all loan`;
+  async findAll() {
+    return await this.cache.cacheAside(
+      "loans:all",
+      () =>
+        this.databaseService.loans.findMany({
+          include: {
+            bookCopy: {
+              select: {
+                id: true,
+                book: {
+                  select: {
+                    title: true,
+                    ISBN: true,
+                  },
+                },
+              },
+            },
+          },
+        }),
+    );
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} loan`;
+  async findOne(id: number) {
+    return await this.cache.cacheAside(
+      `loan:${id}`,
+      () =>
+        this.databaseService.loans.findUnique({
+          where: { id },
+          include: {
+            bookCopy: {
+              select: {
+                id: true,
+                book: {
+                  select: {
+                    title: true,
+                    ISBN: true,
+                  },
+                },
+              },
+            },
+          },
+        }),
+    );
   }
 
-  update(id: number, updateLoanDto: UpdateLoanDto) {
-    return `This action updates a #${id} loan`;
+  async update(id: number, updateLoanDto: Prisma.LoansUpdateInput) {
+    return await this.cache.writeThrough(
+      `loan:update:${id}`,
+      updateLoanDto,
+      (data) => this.databaseService.loans.update({ where: { id }, data }),
+      300, // Cache for 5 minutes
+    );
   }
 
-  remove(id: number) {
+  async remove(id: number) {
+    await this.databaseService.loans.delete({ where: { id } });
+    await this.cache.invalidate(`loan:update:${id}`);
     return `This action removes a #${id} loan`;
   }
 }
